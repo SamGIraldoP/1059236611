@@ -16,12 +16,13 @@ class OnceCaldasMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $cantidad_usuarios = User::count();
-        if($cantidad_usuarios.fecha_nacimiento>=01/07/2004 >10){
+        /**$cantidad_usuarios = User::count();
+        *if($cantidad_usuarios.fecha_nacimiento>=01/07/2004 >10){
             return $next($request);
         }else{
             return abort(403);
         }
+            */
 
         $cantidad_usuarios = User::count(where('fecha_nacimiento'>01/07/2004)->get());
         if($cantidad_usuarios>10){
