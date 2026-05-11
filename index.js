@@ -5,7 +5,7 @@ function promedio(){
             throw newError('No se pudo encontrar respuesta');
         }return response.json();
     })
-    .then(data){
+    .then
         let total_registros = data.length;
         let suma_edades = 0;
         for (let i=0; i<data.length;i++){
@@ -18,4 +18,4 @@ function promedio(){
             promedio_edades: promedio_edades}
         }
         document.getElementById('resultado').innerHTML = JSON.stringify(resultado,null,2);
-        }
+        
